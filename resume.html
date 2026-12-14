@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anthony Lehenbauer — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: letter;
+      margin: 0.42in 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background-color: #f1f5f9;
+      line-height: 1.42;
+      font-size: 9.15pt;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 24px auto;
+      padding: 0.42in 0.5in;
+      background: #ffffff;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .header-left h1 {
+      font-size: 20.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .header-left .subtitle {
+      font-size: 9.5pt;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 8.75pt;
+      color: #475569;
+      line-height: 1.48;
+    }
+
+    .header-right a {
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .header-right a:hover {
+      text-decoration: underline;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2.15in 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .sidebar {
+      border-right: 1px solid #e2e8f0;
+      padding-right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar h2,
+    .main-column h2 {
+      font-size: 8.25pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #0f172a;
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .edu-block {
+      margin-bottom: 10px;
+    }
+
+    .edu-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-school {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9pt;
+      line-height: 1.3;
+    }
+
+    .edu-meta {
+      font-size: 8.25pt;
+      color: #64748b;
+      font-weight: 500;
+      margin-top: 1px;
+      margin-bottom: 2px;
+    }
+
+    .edu-detail {
+      font-size: 8.5pt;
+      color: #334155;
+      line-height: 1.36;
+    }
+
+    .skill-group {
+      margin-bottom: 9px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-category {
+      font-size: 8.35pt;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 1.5px;
+    }
+
+    .skill-list {
+      font-size: 8.6pt;
+      color: #334155;
+      line-height: 1.42;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-text {
+      font-size: 9pt;
+      color: #334155;
+      line-height: 1.44;
+    }
+
+    .role-block {
+      margin-bottom: 10px;
+    }
+
+    .role-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3.5px;
+    }
+
+    .role-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .company {
+      font-size: 9.75pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sep {
+      color: #94a3b8;
+    }
+
+    .role-title {
+      font-size: 9pt;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .dates {
+      font-size: 8.35pt;
+      font-weight: 500;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 4px;
+      font-size: 8.85pt;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 1px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    li strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <header>
+      <div class="header-left">
+        <h1>Anthony Lehenbauer</h1>
+        <div class="subtitle">Senior Software Engineer &bull; 3D CAD/BIM &amp; Cloud Architecture</div>
+      </div>
+      <div class="header-right">
+        407-252-7103<br>
+        <a href="mailto:ajlehenbauer@gmail.com">ajlehenbauer@gmail.com</a><br>
+        <a href="https://anthonylehenbauer.tech">anthonylehenbauer.tech</a>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <aside class="sidebar">
+        <section>
+          <h2>Education</h2>
+          <div class="edu-block">
+            <div class="edu-school">University of Florida</div>
+            <div class="edu-meta">Gainesville, FL &bull; 2020</div>
+            <div class="edu-detail">
+              B.S. in Digital Arts and Sciences<br>
+              Minor in Innovation
+            </div>
+          </div>
+          <div class="edu-block">
+            <div class="edu-school">National Institute of Applied Sciences (INSA)</div>
+            <div class="edu-meta">Lyon, France &bull; Study Abroad 2019</div>
+            <div class="edu-detail">
+              Studied connected smart-device applications through project-based engineering coursework.
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Technical Skills</h2>
+          <div class="skill-group">
+            <div class="skill-category">Languages</div>
+            <div class="skill-list">C#, Python, TypeScript, JavaScript, Java, HTML5, CSS3</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-category">Frameworks &amp; Engines</div>
+            <div class="skill-list">Unity, React, Vue.js</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-category">CAD &amp; BIM</div>
+            <div class="skill-list">Autodesk Fabrication Ecosystem (CADmep, ESTmep, CAMduct)</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-category">Cloud &amp; AWS</div>
+            <div class="skill-list">Lambda, DynamoDB, S3, API Gateway, Cognito, CloudFront</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-category">DevOps &amp; Tooling</div>
+            <div class="skill-list">Git, GitHub Actions, Unity Cloud Build, JIRA</div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-category">AI Engineering</div>
+            <div class="skill-list">Claude Code, Cursor, Agentic Workflow Optimization</div>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-column">
+        <section>
+          <h2>Summary</h2>
+          <p class="summary-text">
+            Senior Software Engineer specializing in 3D CAD/BIM applications, Autodesk Fabrication ecosystem integrations, and full-stack cloud architecture for the construction industry. Proven track record of digitizing paper workflows, centralizing job-site data, and leading technical architecture and CI/CD initiatives across Unity/C#, React, and serverless AWS environments.
+          </p>
+        </section>
+
+        <section>
+          <h2>Work Experience</h2>
+
+          <div class="role-block">
+            <div class="role-header">
+              <div class="role-title-line">
+                <span class="company">GTP Software</span>
+                <span class="sep">|</span>
+                <span class="role-title">Senior Software Engineer</span>
+              </div>
+              <span class="dates">2022 – Present</span>
+            </div>
+            <ul>
+              <li><strong>Field Orderz (3D CAD &amp; Autodesk Fabrication):</strong> Led technical architecture and feature development for a cross-platform Unity/C# CAD tool integrated with Autodesk Fabrication products, digitizing paper fabrication workflows and centralizing job-site communication across dozens of active enterprise users.</li>
+              <li><strong>STRATUS FLEX (BIM Model Viewer):</strong> Engineered high-performance rendering, part/package status tracking, and offline-first synchronization for large-scale BIM and Autodesk Fabrication models.</li>
+              <li><strong>Full-Stack &amp; Serverless AWS:</strong> Architected and maintained companion web applications (React) and scalable backend APIs using Python and AWS (Lambda, DynamoDB, S3, API Gateway, Cognito, CloudFront).</li>
+              <li><strong>CI/CD &amp; Release Management:</strong> Configured and maintained automated build pipelines via GitHub Actions and Unity Cloud Build—eliminating local developer-machine dependencies—while overseeing Git branching strategies, hotfixes, and cherry-picks.</li>
+              <li><strong>Technical Leadership &amp; Quality:</strong> Served as the internal subject-matter expert for Unity development, guiding architectural decisions, maintaining unit test coverage, and coordinating with dedicated QA teams on deployment validations.</li>
+            </ul>
+          </div>
+
+          <div class="role-block">
+            <div class="role-header">
+              <div class="role-title-line">
+                <span class="company">Whitethorn Games</span>
+                <span class="sep">|</span>
+                <span class="role-title">Software Engineer</span>
+              </div>
+              <span class="dates">2021 – 2022</span>
+            </div>
+            <ul>
+              <li><strong>Field Orderz Development:</strong> Developed core Unity/C# features and Autodesk Fabrication data workflows for the Field Orderz platform, translating field-user requirements into intuitive UI and 3D tooling.</li>
+              <li><strong>Product &amp; Release Execution:</strong> Partnered directly with the product owner to scope technical milestones, prioritize feature backlogs, and manage production release timelines.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>AI-Driven Engineering</h2>
+          <ul>
+            <li><strong>Structured Agent Harnesses:</strong> Architected custom project rules, reusable skills, and deterministic constraints for <strong>Claude Code</strong> and <strong>Cursor</strong> to enforce codebase conventions, architectural boundaries, and context accuracy across C#/Unity and AWS repositories.</li>
+            <li><strong>Engineer-Led Verification:</strong> Integrated AI tooling into an engineering-rigor workflow—accelerating feature implementation, refactoring, and unit test authoring while maintaining strict human-in-the-loop code review, architectural ownership, and automated test validation.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Freelance Experience</h2>
+          <div class="role-block">
+            <div class="role-header">
+              <div class="role-title-line">
+                <span class="company">Independent Web Developer</span>
+              </div>
+              <span class="dates">2023 – 2024</span>
+            </div>
+            <ul>
+              <li>Partnered directly with small-business clients to design, build, and deploy custom responsive websites (HTML, JavaScript) integrated with third-party online reservation and booking APIs.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
